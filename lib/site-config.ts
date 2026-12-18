@@ -13,7 +13,7 @@ type NavItem = {
 
 export const siteConfig = {
   name: "The Institute for Strengthening Communities",
-  donateHref: "/membership",
+  donateHref: "/donate",
   navItems: [
     {
       label: "About",
