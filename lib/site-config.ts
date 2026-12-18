@@ -1,3 +1,5 @@
+import { programs } from "@/lib/cms/programs-content";
+
 // Central place for shared site text and navigation labels.
 type NavDropdownItem = {
   href: string;
@@ -38,14 +40,10 @@ export const siteConfig = {
     },
     {
       label: "Programs",
-      items: [
-        { href: "/programs", label: "Elevating Student Voices" },
-        { href: "/programs", label: "Community Engagement" },
-        { href: "/programs", label: "The Michigan Civics Corps" },
-        { href: "/programs", label: "Speaker Series" },
-        { href: "/programs", label: "Workshops/Trainings" },
-        { href: "/help-us-grow", label: "Mentorship Opportunities" },
-      ],
+      items: programs.map(({ id, title }) => ({
+        href: `/programs#${id}`,
+        label: title,
+      })),
     },
     {
       label: "Members Only",

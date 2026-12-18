@@ -10,7 +10,7 @@ import { createClient } from "@/lib/supabase/client";
 // Pages that have a full-width hero/banner image behind the navbar.
 // On these pages the navbar overlays the banner and stays transparent.
 // On all other pages the navbar is always white.
-const BANNER_PAGES = ["/about", "/membership", "/events"];
+const BANNER_PAGES = ["/about", "/membership", "/events", "/programs"];
 
 // Responsive header with mobile menu toggle.
 // Sits at the top of the page; overlays banner pages and stays transparent there.
