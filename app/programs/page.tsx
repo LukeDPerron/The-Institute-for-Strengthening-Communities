@@ -5,7 +5,7 @@ import { programs, programsBanner } from "@/lib/cms/programs-content";
 export default function ProgramsPage() {
   return (
     <>
-      <div className="relative h-64 w-full overflow-hidden sm:h-[22rem] lg:h-[clamp(12rem,32svh,20rem)]">
+      <div className="relative h-64 w-full overflow-hidden sm:h-[22rem] lg:h-[30rem] lg:[zoom:0.95]">
         <Image
           src={programsBanner}
           alt=""
@@ -15,8 +15,8 @@ export default function ProgramsPage() {
           className="object-cover object-[center_28%] lg:object-[center_32%]"
         />
         <div className="absolute inset-0 bg-black/40" />
-        <div className="absolute bottom-4 left-8 sm:bottom-6 sm:left-10 lg:left-12">
-          <h1 className="text-4xl font-bold tracking-tight text-white drop-shadow sm:text-5xl">
+        <div className="absolute bottom-4 left-8 sm:bottom-6 sm:left-10 lg:bottom-8 lg:left-12">
+          <h1 className="text-4xl font-bold tracking-tight text-white drop-shadow sm:text-5xl lg:text-6xl">
             Programs
           </h1>
         </div>
