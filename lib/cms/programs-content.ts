@@ -29,8 +29,8 @@ export const programs = [
   },
   {
     id: "elevating-student-voices",
-    title: "DESCRIPTION HERE",
-    description: "High school students lead conversations about what they want to change in their schools.",
+    title: "Elevating Student Voices",
+    description: "DESCRIPTION HERE",
     imageSrc: `${photos}/12.Landing.Photo2024.LCpresent.jpg`,
     imageAlt: "A student presenting her group’s ideas at the conference",
     imagePosition: "68% center",
