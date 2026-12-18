@@ -32,8 +32,8 @@ export const siteConfig = {
     {
       label: "Events",
       items: [
-        { href: "/events", label: "Upcoming Events" },
-        { href: "/events", label: "Past Events" },
+        { href: "/events#upcoming-events", label: "Upcoming Events" },
+        { href: "/events?view=all#past-events", label: "Past Events" },
       ],
     },
     {
