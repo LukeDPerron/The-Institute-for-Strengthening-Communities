@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 
 export default function MembershipPage() {
   return (
-    <>
+    <div className="lg:[zoom:0.95]">
       <div className="relative h-64 w-full overflow-hidden sm:h-[22rem] lg:h-[30rem]">
         <Image
           src="/images/Finalized_Landing_Photos/27.Landing2025celebraton.jpg"
@@ -131,6 +131,6 @@ export default function MembershipPage() {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }
