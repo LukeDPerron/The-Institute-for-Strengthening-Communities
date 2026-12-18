@@ -29,7 +29,7 @@ function PersonCard({
           src={imageSrc}
           alt={`Headshot of ${name}`}
           fill
-          sizes="(max-width: 640px) 100vw, 25vw"
+          sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
           className={name === "David A. Bloom, M.D." ? "object-cover object-top" : "object-cover"}
         />
       </div>
@@ -218,30 +218,25 @@ function StorySection({
 
 export default function AboutPage() {
   return (
-    <>
-      {/* Full-width banner below the fixed navbar */}
-      <div className="relative w-full h-64 overflow-hidden sm:h-[22rem] lg:h-[30rem]">
-          <Image
-            src={aboutImageSources.hero}
-            alt="About page banner"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-            style={{ objectPosition: "center 20%" }}
-          />
-          {/* Dark overlay for text legibility */}
-          <div className="absolute inset-0 bg-black/40" />
-          <div className="absolute bottom-4 left-8 sm:bottom-6 sm:left-10 lg:bottom-8 lg:left-12">
-            <h1 className="text-4xl font-bold tracking-tight text-white drop-shadow sm:text-5xl lg:text-6xl">
-              About
-            </h1>
-          </div>
+    <div className="lg:[zoom:0.95]">
+      <div className="relative h-64 w-full overflow-hidden sm:h-[22rem] lg:h-[30rem]">
+        <Image
+          src={aboutImageSources.hero}
+          alt="About page banner"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-[center_20%] lg:object-[center_4%]"
+        />
+        <div className="absolute inset-0 bg-black/40" />
+        <div className="absolute bottom-4 left-8 sm:bottom-6 sm:left-10 lg:bottom-8 lg:left-12">
+          <h1 className="text-4xl font-bold tracking-tight text-white drop-shadow sm:text-5xl lg:text-6xl">
+            About
+          </h1>
         </div>
+      </div>
 
       <StorySection {...aboutStorySections[0]} />
-
-
 
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
         <h2 className="text-center text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl">
@@ -262,9 +257,6 @@ export default function AboutPage() {
       </section>
 
       <StorySection {...aboutStorySections[1]} />
-
-    </>
-    
+    </div>
   );
-  
 }
