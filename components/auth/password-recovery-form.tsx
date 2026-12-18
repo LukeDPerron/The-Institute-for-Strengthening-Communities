@@ -16,6 +16,8 @@ export function PasswordRecoveryForm({
   const [errorMessage, setErrorMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
+  const [isConfirmPasswordVisible, setIsConfirmPasswordVisible] = useState(false);
   const isRequest = mode === "request";
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -68,7 +70,7 @@ export function PasswordRecoveryForm({
 
   return (
     <section className="mx-auto w-full max-w-md px-5 py-16 sm:py-20">
-      <div className="border-t-4 border-orange-500 bg-white p-6 shadow-sm sm:p-8">
+      <div className="bg-white p-6 shadow-sm sm:p-8">
         <p className="text-sm font-semibold uppercase tracking-[0.12em] text-orange-700">
           Member account
         </p>
@@ -97,6 +99,7 @@ export function PasswordRecoveryForm({
                 id="email"
                 name="email"
                 type="email"
+                placeholder="Email address"
                 autoComplete="email"
                 required
                 className="min-h-11 w-full rounded-md border border-slate-300 px-3 text-base text-slate-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200"
@@ -108,29 +111,51 @@ export function PasswordRecoveryForm({
                 <label htmlFor="password" className="mb-1 block text-sm font-semibold text-slate-800">
                   New password
                 </label>
-                <input
-                  id="password"
-                  name="password"
-                  type="password"
-                  autoComplete="new-password"
-                  minLength={8}
-                  required
-                  className="min-h-11 w-full rounded-md border border-slate-300 px-3 text-base text-slate-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200"
-                />
+                <div className="relative">
+                  <input
+                    id="password"
+                    name="password"
+                    type={isPasswordVisible ? "text" : "password"}
+                    autoComplete="new-password"
+                    minLength={8}
+                    required
+                    className="min-h-11 w-full rounded-md border border-slate-300 px-3 pr-11 text-base text-slate-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200"
+                  />
+                  <button
+                    type="button"
+                    aria-label={isPasswordVisible ? "Hide password" : "Show password"}
+                    aria-pressed={isPasswordVisible}
+                    onClick={() => setIsPasswordVisible((visible) => !visible)}
+                    className="absolute inset-y-0 right-0 flex items-center px-3 text-xl text-slate-600 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-500"
+                  >
+                    {"\u{1F441}"}
+                  </button>
+                </div>
               </div>
               <div>
                 <label htmlFor="confirmPassword" className="mb-1 block text-sm font-semibold text-slate-800">
                   Confirm new password
                 </label>
-                <input
-                  id="confirmPassword"
-                  name="confirmPassword"
-                  type="password"
-                  autoComplete="new-password"
-                  minLength={8}
-                  required
-                  className="min-h-11 w-full rounded-md border border-slate-300 px-3 text-base text-slate-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200"
-                />
+                <div className="relative">
+                  <input
+                    id="confirmPassword"
+                    name="confirmPassword"
+                    type={isConfirmPasswordVisible ? "text" : "password"}
+                    autoComplete="new-password"
+                    minLength={8}
+                    required
+                    className="min-h-11 w-full rounded-md border border-slate-300 px-3 pr-11 text-base text-slate-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200"
+                  />
+                  <button
+                    type="button"
+                    aria-label={isConfirmPasswordVisible ? "Hide password" : "Show password"}
+                    aria-pressed={isConfirmPasswordVisible}
+                    onClick={() => setIsConfirmPasswordVisible((visible) => !visible)}
+                    className="absolute inset-y-0 right-0 flex items-center px-3 text-xl text-slate-600 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-500"
+                  >
+                    {"\u{1F441}"}
+                  </button>
+                </div>
               </div>
             </>
           )}

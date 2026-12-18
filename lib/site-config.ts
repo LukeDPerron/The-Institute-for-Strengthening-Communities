@@ -50,7 +50,7 @@ export const siteConfig = {
     {
       label: "Members Only",
       items: [
-        { href: "/help-us-grow", label: "Become a Member" },
+        { href: "/membership", label: "Become a Member" },
         { href: "/membership", label: "Research and Reports" },
         { href: "/membership", label: "Newsletters" },
         { href: "/membership", label: "Upcoming Events" },

@@ -14,6 +14,7 @@ export function AuthForm({ mode }: AuthFormProps) {
   const [errorMessage, setErrorMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   const isSignup = mode === "signup";
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -63,7 +64,7 @@ export function AuthForm({ mode }: AuthFormProps) {
 
   return (
     <section className="mx-auto w-full max-w-md px-5 py-16 sm:py-20">
-      <div className="border-t-4 border-orange-500 bg-white p-6 shadow-sm sm:p-8">
+      <div className="bg-white p-6 shadow-sm sm:p-8">
         <p className="text-sm font-semibold uppercase tracking-[0.12em] text-orange-700">
           Member account
         </p>
@@ -85,6 +86,7 @@ export function AuthForm({ mode }: AuthFormProps) {
               id="email"
               name="email"
               type="email"
+              placeholder="Email address"
               autoComplete="email"
               required
               className="min-h-11 w-full rounded-md border border-slate-300 px-3 text-base text-slate-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200"
@@ -94,15 +96,27 @@ export function AuthForm({ mode }: AuthFormProps) {
             <label htmlFor="password" className="mb-1 block text-sm font-semibold text-slate-800">
               Password
             </label>
-            <input
-              id="password"
-              name="password"
-              type="password"
-              autoComplete={isSignup ? "new-password" : "current-password"}
-              minLength={8}
-              required
-              className="min-h-11 w-full rounded-md border border-slate-300 px-3 text-base text-slate-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200"
-            />
+            <div className="relative">
+              <input
+                id="password"
+                name="password"
+                type={isPasswordVisible ? "text" : "password"}
+                placeholder="Password"
+                autoComplete={isSignup ? "new-password" : "current-password"}
+                minLength={8}
+                required
+                className="min-h-11 w-full rounded-md border border-slate-300 px-3 pr-11 text-base text-slate-900 outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-200"
+              />
+              <button
+                type="button"
+                aria-label={isPasswordVisible ? "Hide password" : "Show password"}
+                aria-pressed={isPasswordVisible}
+                onClick={() => setIsPasswordVisible((visible) => !visible)}
+                className="absolute inset-y-0 right-0 flex items-center px-3 text-xl text-slate-600 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-500"
+              >
+                {"\u{1F441}"}
+              </button>
+            </div>
             {isSignup && <p className="mt-1 text-sm text-slate-500">Use at least 8 characters.</p>}
             {!isSignup && (
               <Link

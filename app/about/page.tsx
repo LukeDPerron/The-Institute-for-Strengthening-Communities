@@ -220,7 +220,7 @@ export default function AboutPage() {
   return (
     <>
       {/* Full-width banner below the fixed navbar */}
-      <div className="relative w-full h-72 overflow-hidden sm:h-[24rem] lg:h-[32rem]">
+      <div className="relative w-full h-64 overflow-hidden sm:h-[22rem] lg:h-[30rem]">
           <Image
             src={aboutImageSources.hero}
             alt="About page banner"
