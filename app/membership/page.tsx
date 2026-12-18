@@ -1,13 +1,15 @@
 import Image from "next/image";
-import { Button } from "@/components/ui/button";
+import Link from "next/link";
+import { FiArrowRight, FiCheck } from "react-icons/fi";
+import { membershipContent } from "@/lib/cms/membership-content";
 
 export default function MembershipPage() {
   return (
     <div className="lg:[zoom:0.95]">
       <div className="relative h-64 w-full overflow-hidden sm:h-[22rem] lg:h-[30rem]">
         <Image
-          src="/images/Finalized_Landing_Photos/27.Landing2025celebraton.jpg"
-          alt="Community members gathered together"
+          src={membershipContent.banner}
+          alt=""
           fill
           priority
           sizes="100vw"
@@ -25,29 +27,25 @@ export default function MembershipPage() {
       <section className="w-full border-y border-slate-300 bg-white px-8 py-8 sm:px-10 sm:py-10 lg:px-12">
         <div className="grid grid-cols-1 gap-y-6 lg:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))] lg:gap-y-0">
           <div className="min-w-0 lg:pr-8">
-            <div className="inline-grid max-w-full grid-cols-1">
-              <h2 className="w-full text-center text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-                Membership Access
-              </h2>
-              <div className="mt-5 max-w-md space-y-4 text-lg leading-6 text-slate-700">
-                <p>
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer
-                  posuere erat a ante venenatis dapibus posuere velit aliquet.
-                  Maecenas faucibus mollis interdum.
-                </p>
-                <p>
-                  Curabitur blandit tempus porttitor. Donec ullamcorper nulla non
-                  metus auctor fringilla. Aenean eu leo quam. Pellentesque ornare
-                  sem lacinia quam venenatis vestibulum.
-                </p>
-              </div>
-              <div className="mt-8">
-                <Button href="/membership" className="w-full rounded-none !text-xl">
-                  <span className="[word-spacing:0.25em]">Become a Member</span>
-                </Button>
-              </div>
-            </div>
+            <h2 className="text-3xl font-bold tracking-tight text-orange-500 xl:text-4xl">
+              Membership Access
+            </h2>
+            <ul className="mt-5 space-y-3 leading-6 text-slate-700 xl:text-lg">
+              {membershipContent.benefits.map((benefit) => (
+                <li key={benefit} className="flex items-start gap-3">
+                  <FiCheck aria-hidden="true" className="mt-1 size-5 shrink-0 text-orange-500" />
+                  {benefit}
+                </li>
+              ))}
+            </ul>
+            <Link
+              href="/signup"
+              className="mt-6 inline-flex min-h-12 items-center justify-center gap-3 rounded-none border-2 border-orange-500 px-6 py-2 text-lg font-semibold text-orange-500 transition-colors hover:bg-orange-500 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600"
+            >
+              Become a Member <FiArrowRight aria-hidden="true" />
+            </Link>
           </div>
+
           <article className="border-t border-slate-300 pt-6 lg:border-t-0 lg:pt-0">
             <h3 className="text-center text-2xl font-bold text-slate-900">Reports</h3>
             <div className="mt-3 space-y-3 text-lg leading-6 text-slate-700">
@@ -99,27 +97,22 @@ export default function MembershipPage() {
             Choose the Level that&apos;s Right for <span className="underline">You</span>
           </h2>
           <div className="mt-6 grid gap-4 md:grid-cols-3">
-            {["Individual", "Professional", "Organizational"].map((level) => (
+            {membershipContent.levels.map((level) => (
               <article
-                key={level}
+                key={level.name}
                 className="h-full min-h-52 rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-200 hover:scale-[1.03] hover:border-orange-300 hover:shadow-md"
               >
                 <h3 className="text-center text-2xl font-bold text-slate-900">
-                  {level}
+                  {level.name}
                 </h3>
                 <p className="mt-3 text-center text-3xl font-bold text-orange-600">
-                  $___
+                  {level.annualPrice}
                 </p>
                 <p className="mt-1 text-center text-sm font-semibold uppercase tracking-wider text-slate-600">
                   Per Year
                 </p>
                 <ul className="mt-6 space-y-2 text-left text-base leading-6 text-slate-700">
-                  {[
-                    "Access to member-only resources.",
-                    "Invitations to exclusive events.",
-                    "Updates on programs and initiatives.",
-                    "Opportunities to connect with the community.",
-                  ].map((benefit) => (
+                  {membershipContent.benefits.map((benefit) => (
                     <li key={benefit} className="flex gap-2">
                       <span aria-hidden="true">✓</span>
                       <span>{benefit}</span>
