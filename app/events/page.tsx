@@ -108,7 +108,7 @@ export default async function EventsPage({ searchParams }: PageProps<"/events">)
 
   return (
     <>
-      <div className="relative h-64 w-full overflow-hidden sm:h-[22rem] lg:h-[30rem]">
+      <div className="relative h-64 w-full overflow-hidden sm:h-[22rem] lg:h-[30rem] lg:[zoom:0.95]">
         <Image
           src={eventsBanner}
           alt=""
